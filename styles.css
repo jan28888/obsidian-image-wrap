@@ -1,0 +1,183 @@
+/* Keep floats in each note or embedded note, and resume full width at section boundaries. */
+.markdown-rendered .markdown-preview-section:has([data-image-text-wrap]),
+.markdown-rendered .markdown-embed-content:has([data-image-text-wrap]),
+.image-text-sample {
+  display: flow-root;
+}
+
+.markdown-rendered .markdown-preview-section:has([data-image-text-wrap]) > :is(
+  .el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6, .el-hr, .el-table,
+  .el-pre, .el-blockquote, .el-div, .mod-footer
+),
+.markdown-source-view.is-live-preview .cm-content:has([data-image-text-wrap]) > :is(
+  .HyperMD-header, .HyperMD-hr, .HyperMD-codeblock-begin, .cm-embed-block
+) {
+  clear: both;
+}
+
+.markdown-rendered:has([data-image-text-wrap]),
+.markdown-source-view.is-live-preview:has([data-image-text-wrap]) {
+  container-name: image-text-note;
+  container-type: inline-size;
+}
+
+:is(.markdown-rendered, .markdown-source-view.is-live-preview, .image-text-sample)
+:is(.image-embed, img)[data-image-text-wrap]:where(:not([data-image-text-wrap="row"])) {
+  box-sizing: border-box;
+  display: block;
+  float: none;
+  width: var(--image-text-width);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.9em;
+  clear: both;
+}
+
+:is(.markdown-rendered, .markdown-source-view.is-live-preview, .image-text-sample)
+:is(.image-embed, img)[data-image-text-wrap="left"] {
+  float: left;
+  margin: 0.12em 1.25em 0.5em 0;
+}
+
+:is(.markdown-rendered, .markdown-source-view.is-live-preview, .image-text-sample)
+:is(.image-embed, img)[data-image-text-wrap="right"] {
+  float: right;
+  margin: 0.12em 0 0.5em 1.25em;
+}
+
+.markdown-rendered .image-embed[data-image-text-wrap] img,
+.markdown-source-view.is-live-preview .image-embed[data-image-text-wrap] img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-source-view.is-live-preview.mod-cm6 .cm-content > .image-embed[data-image-text-wrap] {
+  display: block;
+}
+
+.markdown-source-view.is-live-preview .image-embed[data-image-text-wrap] .image-wrapper {
+  display: block;
+}
+
+.markdown-source-view.is-live-preview .image-embed[data-image-text-wrap] .image-resize-corner {
+  display: none;
+}
+
+.markdown-source-view.is-live-preview .cm-content:has([data-image-text-wrap])::after {
+  clear: both;
+  content: '';
+  display: block;
+}
+
+@container image-text-note (max-width: 399px) {
+  :is(.markdown-rendered, .markdown-source-view.is-live-preview)
+  :is(.image-embed, img)[data-image-text-wrap]:where(:not([data-image-text-wrap="row"])) {
+    float: none;
+    width: max(var(--image-text-width), 68%);
+    margin: 0 auto 0.8em;
+  }
+}
+
+.markdown-rendered p[data-image-text-row],
+.markdown-source-view.is-live-preview .cm-content .cm-line[data-image-text-row],
+.image-text-sample [data-image-text-row] {
+  display: flex;
+  clear: both;
+  align-items: flex-start;
+  gap: clamp(4px, 1.25%, 12px);
+}
+
+[data-image-text-row] > :is(.cm-widgetBuffer, br, img.cm-gap) {
+  flex: 0 0 0;
+  position: absolute;
+}
+
+[data-image-text-row] > [data-image-text-wrap="row"] {
+  flex: var(--image-text-ratio, 1) 1 0px;
+  min-width: 0;
+  margin: 0;
+}
+
+[data-image-text-row] > img[data-image-text-wrap="row"],
+[data-image-text-row] > [data-image-text-wrap="row"] img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+.markdown-source-view.is-live-preview [data-image-text-row] .image-wrapper {
+  width: 100%;
+}
+
+.image-text-dialog {
+  width: min(590px, 94vw);
+}
+
+.image-text-controls {
+  display: grid;
+  gap: 17px;
+  margin-bottom: 18px;
+}
+
+.image-text-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.image-text-modes button[aria-pressed="true"] {
+  color: var(--text-accent);
+  background: var(--background-modifier-hover);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+
+.image-text-width-row {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) 3em;
+  gap: 12px;
+  align-items: center;
+}
+
+.image-text-width-row input {
+  width: 100%;
+  margin: 0;
+}
+
+.image-text-width-row output {
+  color: var(--text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.image-text-sample {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-secondary);
+  padding: 20px;
+  min-height: 150px;
+  max-height: 320px;
+  overflow: auto;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.image-text-sample p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.image-text-sample img:not([data-image-text-wrap="row"]) {
+  max-height: 255px;
+  object-fit: contain;
+  object-position: top;
+}
+
+.image-text-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
