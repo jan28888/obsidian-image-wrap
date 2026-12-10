@@ -1,9 +1,9 @@
 {
   "id": "image-text-wrap",
   "name": "图文混排",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "minAppVersion": "1.15.0",
-  "description": "在 Markdown 笔记中编排图片，支持左右环绕、独占一行、宽度调整和多图并排。",
+  "description": "Markdown 图文混排、多图组合、裁剪旋转与统一的图片附件管理。",
   "author": "Local",
   "isDesktopOnly": true
 }
